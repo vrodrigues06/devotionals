@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublicationStatus {
+  draft
+  publishing
+  published
+  archived
+  sync_failed
+}
+
+enum PublicationJobStatus {
+  pending
+  processing
+  processed
+  failed
+}
+
+model Devotional {
+  id               String                @id
+  publicId         String                @unique @map("public_id")
+  slug             String                @unique
+  title            String
+  verse            String
+  reference        String
+  reflection       String
+  selectionMode    String                @map("selection_mode")
+  rotationIndex    Int?                  @map("rotation_index")
+  date             String?
+  publicationStatus PublicationStatus    @map("publication_status")
+  version          Int
+  checksum         String
+  publishedAt      DateTime?             @map("published_at")
+  lastSyncedAt     DateTime?             @map("last_synced_at")
+  lastSyncError    String?               @map("last_sync_error")
+  createdAt        DateTime              @default(now()) @map("created_at")
+  updatedAt        DateTime              @updatedAt @map("updated_at")
+  publicationJobs  DevotionalPublicationJob[]
+
+  @@index([publicationStatus], map: "idx_devotionals_publication_status")
+  @@index([updatedAt], map: "idx_devotionals_updated_at")
+  @@map("devotionals")
+}
+
+model DevotionalPublicationJob {
+  id           String               @id
+  devotionalId String               @map("devotional_id")
+  publicId     String               @map("public_id")
+  target       String
+  payloadJson  String               @map("payload_json")
+  status       PublicationJobStatus
+  retryCount   Int                  @default(0) @map("retry_count")
+  nextRetryAt  DateTime?            @map("next_retry_at")
+  lastError    String?              @map("last_error")
+  createdAt    DateTime             @default(now()) @map("created_at")
+  updatedAt    DateTime             @updatedAt @map("updated_at")
+  processedAt  DateTime?            @map("processed_at")
+  devotional   Devotional           @relation(fields: [devotionalId], references: [id], onDelete: Cascade)
+
+  @@index([status], map: "idx_devotional_publication_jobs_status")
+  @@index([devotionalId], map: "idx_devotional_publication_jobs_devotional_id")
+  @@map("devotional_publication_jobs")
+}

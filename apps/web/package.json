@@ -1,0 +1,33 @@
+{
+  "name": "@devotional/web",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start --web",
+    "lint": "eslint App.tsx src tests index.ts vitest.config.ts",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "vitest run --pool=threads --passWithNoTests",
+    "build": "expo export --platform web --output-dir dist"
+  },
+  "dependencies": {
+    "@devotional/content": "workspace:*",
+    "@devotional/core": "workspace:*",
+    "@expo-google-fonts/cormorant-garamond": "^0.4.1",
+    "@expo-google-fonts/open-sans": "^0.4.2",
+    "@expo/metro-runtime": "^6.1.2",
+    "expo": "^54.0.0",
+    "expo-status-bar": "^3.0.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-native": "^0.81.0",
+    "react-native-web": "^0.21.2"
+  },
+  "devDependencies": {
+    "@devotional/config": "workspace:*",
+    "@testing-library/react": "^16.3.0",
+    "babel-preset-expo": "^54.0.0",
+    "jsdom": "^26.1.0",
+    "react-test-renderer": "^19.0.0"
+  }
+}

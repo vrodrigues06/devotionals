@@ -1,0 +1,33 @@
+{
+  "name": "@devotional/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "start": "node --experimental-specifier-resolution=node ./dist/main.js",
+    "dev": "node --experimental-specifier-resolution=node ./dist/main.js",
+    "lint": "eslint src tests vitest.config.ts",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "vitest run --pool=threads",
+    "build": "tsc --project tsconfig.build.json",
+    "prisma:generate": "prisma generate",
+    "prisma:local:start": "powershell -ExecutionPolicy Bypass -File ./scripts/postgres-local-start.ps1",
+    "prisma:local:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/postgres-local-stop.ps1",
+    "prisma:local:db:push": "powershell -ExecutionPolicy Bypass -File ./scripts/postgres-local-db-push.ps1",
+    "prisma:local:smoke": "powershell -ExecutionPolicy Bypass -File ./scripts/postgres-local-smoke.ps1",
+    "prisma:local:validate": "powershell -ExecutionPolicy Bypass -File ./scripts/postgres-local-validate.ps1"
+  },
+  "dependencies": {
+    "@devotional/content": "workspace:*",
+    "@devotional/core": "workspace:*",
+    "@prisma/client": "^6.16.1",
+    "firebase-admin": "^13.4.0"
+  },
+  "devDependencies": {
+    "@devotional/config": "workspace:*",
+    "@types/node": "^24.5.2",
+    "prisma": "^6.16.1"
+  }
+}

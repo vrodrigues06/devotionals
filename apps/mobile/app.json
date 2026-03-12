@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Devotional",
+    "slug": "devotional",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4EDE1"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "androidStatusBar": {
+      "backgroundColor": "#F4EDE1",
+      "barStyle": "dark-content"
+    },
+    "android": {
+      "package": "com.devotional.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#31523D"
+      },
+      "edgeToEdgeEnabled": true
+    }
+  }
+}

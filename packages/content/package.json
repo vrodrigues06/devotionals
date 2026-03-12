@@ -1,0 +1,26 @@
+{
+  "name": "@devotional/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@devotional/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@devotional/config": "workspace:*"
+  },
+  "scripts": {
+    "lint": "eslint src tests",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "vitest run --pool=threads --passWithNoTests",
+    "build": "tsc --project tsconfig.build.json"
+  }
+}

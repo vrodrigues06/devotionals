@@ -1,0 +1,22 @@
+export const colors = {
+  canvas: "#E5DCC8",
+  veil: "#DDD1BB",
+  page: "#F3ECDD",
+  pageRaised: "#F7F1E6",
+  inset: "#E0D4C0",
+  text: "#7A5730",
+  textStrong: "#5F472C",
+  textMuted: "#9E927F",
+  accent: "#6D5635",
+  accentStrong: "#4E3A22",
+  accentSoft: "#CDC2B2",
+  border: "rgba(109, 86, 53, 0.18)",
+  borderStrong: "rgba(109, 86, 53, 0.28)",
+  badgeText: "#FFFDF8",
+  controlActive: "#000000",
+  controlInactive: "#F6F4EF",
+  danger: "#8B5E3C",
+  dangerSurface: "#EADCCB",
+  success: "#6D5635",
+  successSurface: "#E8DFD0"
+} as const;
